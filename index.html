@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COPPES</title>
+<meta name="description" content="Meta description">
+<meta name="author" content="Site Title">
+<meta property="og:title" content="Site Title">
+<meta property="og:type" content="website">
+<meta property="og:url" content="/">
+<meta property="og:description" content="Description">
+<meta property="og:image" content="image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Joan&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/zcz3nbz.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+</head>
+
+<body>
+<main class="flex flex-col items-center">
+
+  <header class="fixed top-0 w-full transition-transform duration-300 p-1"
+    x-data="{
+      active: '',
+      init() {
+        const sections = ['historia', 'documental', 'apoyar']
+          .map(name => document.querySelector(`section.${name}`))
+          .filter(Boolean);
+
+        const update = () => {
+          const scrollY = window.scrollY + window.innerHeight / 2;
+          let current = this.active;
+          sections.forEach(section => {
+            if (section.offsetTop <= scrollY) {
+              const name = [...section.classList].find(c => ['historia','documental','apoyar'].includes(c));
+              if (name) current = name;
+            }
+          });
+          this.active = current;
+        };
+
+        window.addEventListener('scroll', update);
+        update(); // run once on load
+      }
+    }"
+  >
+    <nav class="grid grid-cols-2 justify-between font-bold">
+      <ul class="flex gap-1 justify-start">
+        <li class="cursor-pointer" :class="{ active: active === 'historia' }" @click="document.querySelector('section.historia').scrollIntoView({ behavior: 'smooth' })">Historia</li>
+        <li class="cursor-pointer" :class="{ active: active === 'documental' }" @click="document.querySelector('section.documental').scrollIntoView({ behavior: 'smooth' })">Documental</li>
+        <li class="cursor-pointer" :class="{ active: active === 'apoyar' }" @click="document.querySelector('section.apoyar').scrollIntoView({ behavior: 'smooth' })">Apoyar</li>
+      </ul>
+      <ul class="flex gap-1 justify-end">
+        <li>English</li>
+        <li class="active">Español</li>
+      </ul>
+    </nav>
+  </header>
+<section class="w-full h-[45dvh] relative overflow-hidden sticky z-[-1]">
+  <img
+    src="assets/coppes3.jpeg"
+    alt="..."
+    class="w-full h-full! object-cover object-[center_40%]"
+  >
+  <div class="h-[35%] absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
+</section>
+
+<div class="text-4xl font-bold text-center pt-2">
+  Comité de Presos Políticos de El Salvador
+</div>
+
+  <section class="pt-4 historia w-2xl">
+
+    <div class="heading text-center text-3xl font-bold pb-1">
+      Historia de COPPES
+    </div>
+
+    <div class="section-content text-xl/2 serif">
+      <p class="serif">
+        Durante el conflicto armado en El Salvador (1970-1992), los gobiernos capturaron, torturaron, encarcelaron y desaparecieron a muchos jóvenes y adultos, quienes luchaban por cambiar las condiciones de inequidad e injusticia social.
+      </p>
+      <p>
+        El 15 de septiembre de 1980, en el Centro Penal de la ciudad Santa Tecla surgió el <u>Comité de Presos Políticos de El Salvador</u> (COPPES). En un contexto donde el gobierno negaba tener presos políticos a quienes calificaba como “subversivos”, alrededor de una treintena de jóvenes y que habían sido capturados por los cuerpos represivos se agruparon para ser reconocidos como presos políticos y exigir el respeto de sus derechos. Casi simultáneamente se conformó el COPPES en el Centro Penal para mujeres en la ciudad de Ilopango. Hasta el final del conflicto, COPPES resistió a partir de huelgas de hambre, manifestaciones, e intercambios de prisioneros.
+      </p>
+      <figure class="py-1">
+        <div class="splide" aria-label="Galería de fotos">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide">
+                <img src="assets/coppes1.jpeg">
+                <div class="caption text-center text-base">Puede ir aquí una nota de pie sobre la foto.</div>
+              </li>
+              <li class="splide__slide">
+                <img src="assets/coppes2.jpeg">
+                <div class="caption text-center text-base">Puede ir aquí una nota de pie sobre la foto.</div>
+              </li>
+              <li class="splide__slide">
+                <img src="assets/coppes3.jpeg">
+                <div class="caption text-center text-base">Puede ir aquí una nota de pie sobre la foto.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+      <p>
+        En septiembre  del año 2008, un encuentro de media docena de ex presos políticos en el antiguo Centro Penal de Santa Tecla, que estaba siendo restaurado para convertirlo en un Museo Municipal, generó las condiciones para que algunos integrantes se reorganizaran ahora en otra situación post conflicto armado. Este proceso tuvo un cambio entre 2012-2013, que se legalizó como el <u>Comité de Ex-Presos y Presas Políticos de El Salvador</u> (utilizando el mismo acrònimo COPPES), con el objetivo de trabajar en la búsqueda  de la Verdad de lo sucedido, alcanzar la Justicia contra los delitos de “lesa humanidad”, la Reparación intergral y exigir la no repetición de la violación a sus derechos como víctimas y sobrevivientes de tortura.
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline w-full pt-1 pb-2">
+
+      <div class="text-center font-bold text-xl pb-1">Linea de tiempo de COPPES</div>
+
+      <div class="events">
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1978</span>
+              <span class="date">14 de abril</span>
+            </time>
+            <div class="text">
+              <p>Huelga de hambre de presos políticos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1980</span>
+              <span class="date">1 de enero</span>
+            </time>
+            <div class="text">
+              <p>Amnistía por Junta Cívico-Militar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1980</span>
+              <span class="date">15 de septiembre</span>
+            </time>
+            <div class="text">
+              <p>Surge COPPES en el penal de Santa Tecla. Primera huelga de hambre COPPES.</p>
+              <img src="assets/linea1.jpg">
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1981</span>
+              <span class="date">15 de enero y 15 de febrero</span>
+            </time>
+            <div class="text">
+              <p>Operativos policiales contra COPPES en Santa Tecla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1981</span>
+              <span class="date">24 de marzo</span>
+            </time>
+            <div class="text">
+              <p>Surge COPPES en la Cárcel de Mujeres en Ilopango.</p>
+              <img src="assets/linea2.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1981</span>
+              <span class="date">1 de agosto</span>
+            </time>
+            <div class="text">
+              <p>Huelga de hambre coordinada en Ilopango, Mariona y Santa Tecla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1982</span>
+              <span class="date">2 de febrero</span>
+            </time>
+            <div class="text">
+              <p>Cierre del Penal de Santa Tecla. Presos políticos trasladados a Mariona.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1982</span>
+              <span class="date">2 de marzo</span>
+            </time>
+            <div class="text">
+              <p>Huelga de hambre.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1982</span>
+              <span class="date">25 de marzo</span>
+            </time>
+            <div class="text">
+              <p>Operativo contra COPPES en Mariona. Tres días antes de la elección de la Asamblea Constituyente.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1983</span>
+              <span class="date">Mayo – junio</span>
+            </time>
+            <div class="text">
+              <p>Liberación de alrededor de 500 presas/os políticos, mediante amnistía. Gracias a la presión popular e internacional.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1984</span>
+              <span class="date">1 de enero</span>
+            </time>
+            <div class="text">
+              <p>Jornada de Desobediencia en Mariona.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1984</span>
+              <span class="date">1 de marzo</span>
+            </time>
+            <div class="text">
+              <p>Huelga de hambre.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1985</span>
+              <span class="date">24 de octubre</span>
+            </time>
+            <div class="text">
+              <p>Liberación de presas/os. Intercambio por la hija del Pdte. Napoleón Duarte.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1985</span>
+            </time>
+            <div class="text">
+              <p>Golpe a COPPES. Oportunidad para los lisiados de guerra.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1986</span>
+              <span class="date">26 – 29 de mayo</span>
+            </time>
+            <div class="text">
+              <p>Capturas. Captura de Herbert Sanabria y 3 miembros de CDHES, que se suman a 1 miembro capturado antes. La comisión se traslada al penal de Mariona.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1986</span>
+              <span class="date">10 de octubre</span>
+            </time>
+            <div class="text">
+              <p>Terremoto y celdas abiertas.</p>
+              <img src="assets/linea4.jpg">
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1987</span>
+              <span class="date">5 de noviembre</span>
+            </time>
+            <div class="text">
+              <p>Amnistía / Golpe para COPPES. Salen libres muchas/os presas/os políticos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1990</span>
+              <span class="date">1 de febrero</span>
+            </time>
+            <div class="text">
+              <p>Cateos a miembros de COPPES.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1990</span>
+              <span class="date">1 de junio</span>
+            </time>
+            <div class="text">
+              <p>Reorganización de COPPES.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1991</span>
+              <span class="date">17 de junio</span>
+            </time>
+            <div class="text">
+              <p>Ataque a Mariona. Liberación de más de 30 presas/os políticos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1991</span>
+            </time>
+            <div class="text">
+              <p>COPPES preserva mínima organización.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1991</span>
+              <span class="date">31 de diciembre</span>
+            </time>
+            <div class="text">
+              <p>Fin del conflicto armado.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">1992</span>
+            </time>
+            <div class="text">
+              <p>Acuerdos de paz.</p>
+              <img src="assets/linea3.jpg">
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2008</span>
+              <span class="date">17 de septiembre</span>
+            </time>
+            <div class="text">
+              <p>Reencuentro COPPES. Reencuentro de algunas/os ex miembros de COPPES en el antiguo penal de Santa Tecla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2010 – 2016</span>
+              <span class="date">Abril / Noviembre</span>
+            </time>
+            <div class="text">
+              <p>Denuncias de tortura ante la FGR.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2010 – 2025</span>
+              <span class="date">Abril / Noviembre</span>
+            </time>
+            <div class="text">
+              <p>Apoyo de UES y UCA en procesos psico sociales y terapéuticos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2013</span>
+              <span class="date">27 de junio</span>
+            </time>
+            <div class="text">
+              <p>Personería jurídica de COPPES.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2013 – 2017</span>
+              <span class="date">Abril / Noviembre</span>
+            </time>
+            <div class="text">
+              <p>Conversatorios en cuatro universidades de El Salvador.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event life">
+          <svg class="marker" xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+            <circle cx="6" cy="6" r="6"></circle>
+          </svg>
+          <div class="content">
+            <time>
+              <span class="year">2025</span>
+              <span class="date">22 de septiembre</span>
+            </time>
+            <div class="text">
+              <p>45 aniversario COPPES. Exposición en el CRAI (apoyo IDHUCA).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="mas-info text-xl/2 serif">
+      <p>Para más información sobre su historia:</p>
+      <ul>
+        <li><a href="https://unfinishedsentences.org/es/reports/la-tortura-en-el-salvador-ex-presos-politicos-desafian-la-impunidad/">La tortura en El Salvador: Ex-presos políticos desafían la impunidad por Unfinished Sentences</a></li>
+        <li><a href="https://revistaescultural.com/coppes-conmemora-45-anos-con-arte-memoria-y-sanacion-colectiva/">COPPES conmemora 45 años con arte, memoria y sanación colectiva en Revista Escultural</a></li>
+        <li><a href="https://espaciodememorias.org/2024/03/09/coleccion-coppes/">Colección COPPES por el Espacio de Memorias y Derechos Humanos</a></li>
+        <li><a href="https://www.youtube.com/watch?v=Le_pI0NsG8c">"Memorias desde el encierro" por Luciernagas en Red</a></li>
+        <li><a href="https://idhuca.uca.edu.sv/client/pdf/repositorio/Colección_Verdad_Y_Justicia/Torturadas%2C%20versión%20final.pdf">Torturadas Colección “VERDAD Y JUSTICIA” N º 10 publicado por IDHUCA</a></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="pt-3 documental w-2xl">
+
+    <div class="heading text-center text-3xl font-bold pb-1">
+      Documental
+    </div>
+
+    <div class="section-content text-xl/2 serif">
+      <p class="serif text-2xl text-center">
+        ¡Contra el olvido y la impunidad, caminamos con dignidad!
+      </p>
+      <p>
+        Esta es la actual consigna del COPPES, y fieles a ello, sabemos que una de las mejores formas de lucha contra el olvido, es un documento audiovisual que hable por nosotras/os en los años futuros.
+      </p>
+      <p>
+        Queremos hacer un documental para contar nuestra historia del COPPES, las condiciones en que surgió durante la época del conflicto armado y la nueva época de lucha en la época post conflicto armado por los derechos de las víctimas y sobrevivientes de la tortura, en cuanto a la verdad, Justicia y Reparación integral; para que  que las nuevas generaciones sepan de nuestra experiencia como víctimas de un Estado, que a varias décadas de lo ocurrido sigue sin reconocer su violencia ni reparar los daños.
+      </p>
+      <p>
+        En El Salvador es muy difícil hacer un documental de manera independiente. Además, somos un grupo de personas que tenemos entre 58 y 80 años, con recursos económicos limitados, algunos con pensiones bajas y otros con empleos informales, o ingresos eventuales escasos, por lo que necesitamos apoyo de muchas personas.
+        En esta búsqueda de derechos, hemos encontrado a personas que tienen alguna experiencia audiovisual, conocimiento de la historia reciente de El Salvador y un alto nivel de solidaridad y empatía, con nuestro trabajo y actual lucha.
+      </p>
+      <p>
+        Desde hace un año les invitamos a  caminar con nosotr@s, pero necesitamos también lograr apoyo económico para hacer este documental. Por eso nos dirigimos a ti. Queremos compartirte cómo pensamos que lo vamos a lograr.
+      </p>
+      <p>
+        Como parte de la pre-producción, y poder aclarar exactamente ¿qué queremos contar y cómo hacerlo?, necesitamos platicar entre nosotras/os, con el apoyo psicológico a través de unos talleres psico sociales de narrativa, dado que siempre es difícil hablar de nuestras historias personales y colectivas de la época de la tortura y prisión, y compartirlas. También necesitamos contar con el apoyo de un equipo que pueda revisar, seleccionar y retocar tecnológicamente, realizar la grabación audiovisual que pueda seguir nuestro ritmo y sentirnos acompañados profesionalmente. Luego de grabar, hará falta la post-producción que implica editar, musicalizar, colorear y retocar para que lo que digamos se vea y se oiga bien. Así como hacer el trabajo necesario para difundirlo ampliamente. ¡El silencio no es alternativa!
+      </p>
+    </div>
+
+  </section>
+
+  <section class="pt-3 apoyar w-2xl">
+
+    <div class="heading text-center text-3xl font-bold pb-1">
+      Como apoyar
+    </div>
+
+    <div class="section-content text-xl/2 serif">
+      <div class="gofundme pb-2 mix-blend-darken">
+        <div class="gfm-embed" data-url="https://www.gofundme.com/f/fund-the-revolutionary-young-stars-program-in-kenya/widget/large?sharesheet=undefined&attribution_id=sl:7f3efded-f272-46d4-a177-f251f79fb3c1"></div><script defer src="https://www.gofundme.com/static/js/embed.js"></script>
+      </div>
+      <p>
+        Todos estos procesos implican gastos económicos que no podemos sustentar. Pero entre muchas voluntades y manos solidarias será posible. Por eso te solicitamos tu apoyo económico, dado que debemos sufragar los gastos de los procesos y brindar un pequeño salario simbólico a las personas que nos apoyarán. De igual forma buscamos su solidaridad y acompañamiento: síguenos en este proceso donde el trabajo colectivo hace la fuerza. Si no te es posible aportar económicamente, otra manera de contribuir es difundir este mensaje, por lo que te agradeceremos que repliques estas palabras en tus redes sociales. Una vez terminado el documental también puedes organizar proyecciones. Saber que estarás pendiente del proyecto para nosotras/os, es una gran señal de solidaridad.
+      </p>
+      <p>
+        “Arrancaron nuestros frutos,<br  />
+        cortaron nuestras ramas,<br  />
+        quemaron nuestro tronco, <br  />
+        pero no pudieron<br  />
+        matar nuestras raíces”<br  />
+        <em>— Poema Nahuatl (anónimo)</em>
+      </p>
+    </div>
+
+  </section>
+
+</main>
+<script src="assets/js.js?2026-04-18_04:21:29"></script>
+</body>
+</html>

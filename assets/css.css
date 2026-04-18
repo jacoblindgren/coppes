@@ -1,0 +1,252 @@
+/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details{display:block}summary{display:list-item}template{display:none}[hidden]{display:none}
+
+/* Begin */
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+*,
+::before,
+::after {
+  border-width: 0;
+  border-style: solid;
+}
+
+/* Standard Book */
+@font-face {
+    font-family: 'Standard';
+    src: url('standard-book-webfont.eot');
+    src: url('standard-book-webfont.eot?#iefix') format('embedded-opentype'),
+         url('standard-book-webfont.woff2') format('woff2'),
+         url('standard-book-webfont.woff') format('woff'),
+         url('standard-book-webfont.ttf') format('truetype'),
+         url('standard-book-webfont.svg#standard') format('svg');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Standard Book Italic */
+@font-face {
+    font-family: 'Standard';
+    src: url('standard-book-italic-webfont.eot');
+    src: url('standard-book-italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('standard-book-italic-webfont.woff2') format('woff2'),
+         url('standard-book-italic-webfont.woff') format('woff'),
+         url('standard-book-italic-webfont.ttf') format('truetype'),
+         url('standard-book-italic-webfont.svg#standard') format('svg');
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Standard Bold */
+@font-face {
+    font-family: 'Standard';
+    src: url('standard-bold-webfont.eot');
+    src: url('standard-bold-webfont.eot?#iefix') format('embedded-opentype'),
+         url('standard-bold-webfont.woff2') format('woff2'),
+         url('standard-bold-webfont.woff') format('woff'),
+         url('standard-bold-webfont.ttf') format('truetype'),
+         url('standard-bold-webfont.svg#standard') format('svg');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Standard Bold Italic */
+@font-face {
+    font-family: 'Standard';
+    src: url('standard-bold-italic-webfont.eot');
+    src: url('standard-bold-italic-webfont.eot?#iefix') format('embedded-opentype'),
+         url('standard-bold-italic-webfont.woff2') format('woff2'),
+         url('standard-bold-italic-webfont.woff') format('woff'),
+         url('standard-bold-italic-webfont.ttf') format('truetype'),
+         url('standard-bold-italic-webfont.svg#standard') format('svg');
+    font-weight: 700;
+    font-style: italic;
+}
+
+:root {
+  --background: #fcfaf6;
+  --text: #293236;
+  --dark: #b64948;
+  --serif: "Joan", serif;
+  --sans: "neue-haas-unica", sans-serif;
+}
+
+.sans {
+  font-family: var(--sans);
+}
+
+.serif {
+  font-family: var(--serif);
+}
+
+body {
+  background-color: var(--background);
+  font-family: var(--sans);
+  --spacing: 1rem;
+}
+
+section p {
+  margin-bottom: 1rem;
+}
+
+nav li.active {
+  color: var(--dark);
+}
+
+.splide__slide img {
+  width: 100%;
+  height: 50vh;
+  object-fit: contain;
+}
+
+.mas-info ul {
+  list-style-position: inside;
+  padding-left: 0;
+  list-style: inside;
+}
+
+.mas-info ul li {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+.mas-info ul li::marker {
+  color: var(--dark); /* dot color, independent of text */
+}
+
+/* Timeline */
+
+.events {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: 1em 0;
+}
+
+.events::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.2rem;
+  background: #e3e3e3;
+}
+
+.event {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.marker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 2;
+}
+
+.marker circle {
+  fill: var(--dark);
+}
+
+.content {
+  width: 100%;
+  max-width: 100%;
+}
+
+time {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.25em;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+time .year {
+  font-size: 1rem;
+}
+
+time .date {
+  font-size: 1rem;
+}
+
+.event .text {
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 700px) {
+
+.events::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.event {
+  justify-content: center;
+}
+
+.content {
+  width: 50%;
+  padding: 0 2em;
+}
+
+.event:nth-child(odd) .content {
+  margin-right: 50%;
+  text-align: right;
+}
+
+.event:nth-child(even) .content {
+  margin-left: 50%;
+  text-align: left;
+}
+}
